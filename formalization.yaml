@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Written on the Wall II, Conjecture 418b"
+  description: >-
+    A complete, elementary Lean 4 proof of Conjecture 418b from Ermelinda
+    DeLaViña's Written on the Wall II (Graffiti.pc): for every finite simple
+    connected graph G on n > 3 vertices, i(G) <= alpha(G[V \ A]) + |E(G[N(A)])| p(G),
+    where i(G) is the independent domination number, alpha is the independence
+    number, A is the set of minimum-degree vertices, N(A) is its open
+    neighborhood, and p(G) is the path covering number.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C70"]
+
+sources:
+  - title: "A Proof of Written on the Wall II Conjecture 418b on Independent Domination, Minimum-Degree Neighborhoods, and Path Covers"
+    authors:
+      - "Ryan Bethencourt"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original proof first presented and formally verified in this repository (see paper/conjecture418b.tex)."
+    license: "Apache-2.0"
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjecture 418b)"
+    contributors:
+      - name: "Ermelinda DeLaViña"
+        role: "problem-proposer"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web post"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: "other"
+    note: "Problem statement source (Conjecture 418b of Graffiti.pc / Written on the Wall II)."
+  - title: "Formal Conjectures: WrittenOnTheWallII/GraphConjecture418b.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture418b.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture418b.lean"
+    relationship: "other"
+    note: "Formalized open statement matching WOWII418b.conjecture418b in Challenge.lean."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture418b.lean"
+    relationship: "builds-on"
+    note: "Proves the exact open theorem statement formalized as WrittenOnTheWallII.GraphConjecture418b.conjecture418b in google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Proves the full, unrestricted statement of Written on the Wall II Conjecture
+    418b for every finite simple connected graph G on n > 3 vertices, with zero
+    sorry in the proof development and no weakened hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity"]
+      framework: "Open RSI + Lean 4"
+      tool_setup: >-
+        Human-directed Open Recursive Self-Improvement (Open RSI) and Lean 4
+        mathematical discovery pipeline running locally on Apple Silicon (M5 Max):
+        literature triage, adversarial simulated-annealing falsification in Python,
+        constructive lemma verification across 2,100+ graphs, and Lean 4 kernel
+        formalization.
+      cost:
+        wall_time: "~1 hour"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Interactive human-AI research workflow directed by Ryan Bethencourt;
+        every intermediate lemma was stress-tested adversarially in Python before
+        formalization and verified by the Lean 4 kernel with standard axioms only.
+  spend_usd: "not tracked"
+  notes: >-
+    Discovered, verified, and formalized in a single session using an iterative
+    Open RSI + Lean 4 verification workflow combining adversarial graph search
+    with formal proof synthesis.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions in WOWII418b/Defs.lean were audited word-for-word
+    against FormalConjecturesForMathlib (Domination.lean, Independence.lean,
+    PathCover.lean). The identical proof also compiles cleanly directly inside
+    google-deepmind/formal-conjectures (GraphConjecture418b.lean) with zero
+    errors, zero warnings, zero sorry, and only [propext, Classical.choice,
+    Quot.sound].
+
+alignment:
+  namespace: "WOWII418b"
+  statements:
+    - source: "Written on the Wall II, Conjecture 418b"
+      lean: "WOWII418b.conjecture418b"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to FormalConjectures.WrittenOnTheWallII.GraphConjecture418b.conjecture418b."
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Ermelinda DeLaViña (Graffiti.pc / Written on the Wall II), and the Open
+  Recursion / Open RSI open-source ecosystem.
